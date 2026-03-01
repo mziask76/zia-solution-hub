@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zia's Solution Hub | practical fixes for everyday tech</title>
+    <!-- modern, lightweight reset -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/modern-normalize/2.0.0/modern-normalize.min.css">
+    <!-- inter font – professional, fast, and readable -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #f8fafd;
+            color: #1a2e44;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* header */
+        .site-header {
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            border-bottom: 1px solid #e7eef7;
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 80px;
+        }
+
+        .logo a {
+            font-weight: 700;
+            font-size: 1.8rem;
+            letter-spacing: -0.02em;
+            text-decoration: none;
+            background: linear-gradient(135deg, #0f2b45, #1e4b6e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo span {
+            font-weight: 400;
+            background: none;
+            -webkit-text-fill-color: #3f5e7a;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #264e6b;
+            transition: color 0.2s;
+            font-size: 1rem;
+        }
+
+        .nav-links a:hover {
+            color: #0a66c2;
+        }
+
+        .btn-ghost {
+            border: 1.5px solid #254f72;
+            border-radius: 40px;
+            padding: 0.4rem 1.5rem;
+            font-weight: 600;
+            color: #254f72;
+            background: transparent;
+            transition: 0.2s;
+            text-decoration: none;
+        }
+
+        .btn-ghost:hover {
+            background: #1b3b55;
+            color: white !important;
+            border-color: #1b3b55;
+        }
+
+        /* hero */
+        .hero {
+            padding: 3.5rem 0 3rem;
+            background: linear-gradient(145deg, #ffffff, #f1f7fe);
+        }
+
+        .hero-content {
+            max-width: 780px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .hero-badge {
+            background: rgba(10, 102, 194, 0.08);
+            color: #0a66c2;
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 0.4rem 1.4rem;
+            border-radius: 40px;
+            display: inline-block;
+            margin-bottom: 1.2rem;
+        }
+
+        .hero-content h1 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: -0.03em;
+            color: #11293f;
+            margin-bottom: 1.2rem;
+        }
+
+        .hero-content p {
+            font-size: 1.25rem;
+            color: #2d4d6e;
+            max-width: 620px;
+            margin: 0 auto 2rem auto;
+        }
+
+        /* categories / sections */
+        .category-section {
+            padding: 4rem 0 2rem;
+            scroll-margin-top: 5rem;
+        }
+
+        .category-title {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 2rem;
+            font-weight: 650;
+            color: #15304c;
+            margin-bottom: 1.5rem;
+        }
+
+        .category-title span {
+            background: #e5effb;
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #1b486b;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 2rem;
+        }
+
+        .solution-card {
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 1.8rem 1.5rem;
+            border: 1px solid #deeaf5;
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 12px rgba(0, 32, 64, 0.04);
+        }
+
+        .solution-card:hover {
+            transform: translateY(-6px);
+            border-color: #bed9f0;
+            box-shadow: 0 20px 28px -12px #1d3f60;
+        }
+
+        .card-icon {
+            font-size: 2.4rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .solution-card h3 {
+            font-size: 1.4rem;
+            font-weight: 650;
+            margin-bottom: 0.6rem;
+            color: #1c3853;
+        }
+
+        .solution-card p {
+            color: #3b5b79;
+            margin-bottom: 1.3rem;
+            font-size: 0.98rem;
+        }
+
+        .card-tag {
+            display: inline-block;
+            background: #e2ecf9;
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #1f4a73;
+            letter-spacing: 0.3px;
+        }
+
+        /* "more coming" placeholder */
+        .placeholder-card {
+            background: #f3f8ff;
+            border: 2px dashed #b9d3f0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #295e8a;
+            min-height: 240px;
+        }
+
+        .placeholder-card p {
+            margin: 0.8rem 0 0;
+            font-weight: 500;
+        }
+
+        /* visitor counter area (footer) */
+        .site-footer {
+            background: #132b40;
+            color: #d5e9ff;
+            padding: 3rem 0 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .counter-box {
+            background: #1f3f5c;
+            padding: 1rem 2.2rem;
+            border-radius: 60px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 1.4rem;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+            border: 1px solid #5783a7;
+        }
+
+        .counter-box span:first-child {
+            font-weight: 300;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+            color: #c2defa;
+        }
+
+        #visitorCount {
+            font-weight: 700;
+            background: #0d253a;
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            font-size: 1.8rem;
+            color: white;
+            min-width: 100px;
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 0.5rem 0;
+        }
+
+        .footer-links a {
+            color: #bfdcf5;
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+
+        .copyright {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            text-align: center;
+        }
+
+        /* small adjustments */
+        @media (max-width: 600px) {
+            .header-inner {
+                flex-direction: column;
+                height: auto;
+                padding: 1rem 0;
+                gap: 0.5rem;
+            }
+            .hero-content h1 {
+                font-size: 2.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- header with name (Muhammad Zia) -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <div class="logo">
+                <a href="#">Zia<span>Solutions</span></a>
+            </div>
+            <nav class="nav-links">
+                <a href="#mobile">Mobile</a>
+                <a href="#computer">Computer</a>
+                <a href="#office">Office</a>
+                <a href="#" class="btn-ghost">All tips</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- hero introducing Muhammad Zia's hub -->
+        <section class="hero">
+            <div class="container hero-content">
+                <div class="hero-badge">👨‍💻 curated by Muhammad Zia</div>
+                <h1>quick fixes for everyday tech headaches</h1>
+                <p>Real solutions for mobile, computer & office software — no fluff, just clear steps. New tips added every week.</p>
+            </div>
+        </section>
+
+        <!-- category: mobile -->
+        <section id="mobile" class="category-section">
+            <div class="container">
+                <div class="category-title">
+                    📱 Mobile <span>common issues</span>
+                </div>
+                <div class="cards-grid">
+                    <!-- solution card 1 -->
+                    <article class="solution-card">
+                        <div class="card-icon">📲</div>
+                        <h3>Battery draining fast (Android)</h3>
+                        <p>Disable background apps, turn off location, and check for battery-hungry apps in settings.</p>
+                        <span class="card-tag">android</span>
+                    </article>
+                    <!-- solution card 2 -->
+                    <article class="solution-card">
+                        <div class="card-icon">🍏</div>
+                        <h3>iPhone stuck on Apple logo</h3>
+                        <p>Force restart (volume up, volume down, hold power) or restore via Finder/iTunes.</p>
+                        <span class="card-tag">ios</span>
+                    </article>
+                    <!-- solution card 3 -->
+                    <article class="solution-card">
+                        <div class="card-icon">📶</div>
+                        <h3>Wi‑Fi keeps disconnecting</h3>
+                        <p>Forget network, reset network settings, or change router channel to 2.4GHz.</p>
+                        <span class="card-tag">both</span>
+                    </article>
+                    <!-- placeholder for future solutions (scalability) -->
+                    <article class="solution-card placeholder-card">
+                        <div style="font-size:2.5rem;">➕</div>
+                        <h3 style="color:#1b486b;">more solutions</h3>
+                        <p>coming soon — Zia adds new tricks weekly</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- category: computer -->
+        <section id="computer" class="category-section">
+            <div class="container">
+                <div class="category-title">
+                    💻 Computer <span>windows / mac</span>
+                </div>
+                <div class="cards-grid">
+                    <article class="solution-card">
+                        <div class="card-icon">🪟</div>
+                        <h3>Windows 11 slow boot</h3>
+                        <p>Disable startup programs via Task Manager, enable fast startup, and run disk cleanup.</p>
+                        <span class="card-tag">windows</span>
+                    </article>
+                    <article class="solution-card">
+                        <div class="card-icon">🍎</div>
+                        <h3>Mac beachball / spinning wheel</h3>
+                        <p>Force quit unresponsive apps, check Activity Monitor, or reset NVRAM/PRAM.</p>
+                        <span class="card-tag">macos</span>
+                    </article>
+                    <article class="solution-card">
+                        <div class="card-icon">🖥️</div>
+                        <h3>Computer won't turn on</h3>
+                        <p>Check power cable, try different outlet, reseat RAM, or test with minimal hardware.</p>
+                        <span class="card-tag">hardware</span>
+                    </article>
+                    <article class="solution-card placeholder-card">
+                        <div style="font-size:2.5rem;">⏳</div>
+                        <h3 style="color:#1b486b;">more fixes</h3>
+                        <p>in Zia's backlog</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- category: office software -->
+        <section id="office" class="category-section">
+            <div class="container">
+                <div class="category-title">
+                    📄 Office <span>word, excel, etc.</span>
+                </div>
+                <div class="cards-grid">
+                    <article class="solution-card">
+                        <div class="card-icon">📊</div>
+                        <h3>Excel formulas not calculating</h3>
+                        <p>Check if calculation is set to 'manual', and ensure cells are formatted as numbers.</p>
+                        <span class="card-tag">excel</span>
+                    </article>
+                    <article class="solution-card">
+                        <div class="card-icon">📝</div>
+                        <h3>Word document recovery</h3>
+                        <p>Open Word, go to File > Open > Recover Unsaved Documents, or search for .asd files.</p>
+                        <span class="card-tag">word</span>
+                    </article>
+                    <article class="solution-card">
+                        <div class="card-icon">🖍️</div>
+                        <h3>PowerPoint not responding</h3>
+                        <p>Start in safe mode (hold Ctrl), disable hardware graphics acceleration, or repair Office.</p>
+                        <span class="card-tag">powerpoint</span>
+                    </article>
+                    <article class="solution-card placeholder-card">
+                        <div style="font-size:2.5rem;">📌</div>
+                        <h3 style="color:#1b486b;">office tips</h3>
+                        <p>more on the way</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- note about scalability: easy to add new cards -->
+        <div class="container" style="text-align: center; padding: 2rem 0 0;">
+            <p style="background: #e2f0fd; padding: 1rem; border-radius: 50px; display: inline-block;">✨ Zia adds new solutions every week — check back often ✨</p>
+        </div>
+    </main>
+
+    <!-- footer with live visitor counter (now starts at 1) -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="counter-box">
+                <span>👥 visitors so far</span>
+                <span id="visitorCount"> -- </span>
+            </div>
+
+            <div class="footer-links">
+                <a href="#mobile">Mobile</a>
+                <a href="#computer">Computer</a>
+                <a href="#office">Office</a>
+                <a href="#">Suggest a fix</a>
+                <a href="#">About Zia</a>
+            </div>
+
+            <div class="copyright">
+                <p>© 2025 Zia's Solution Hub — created by Muhammad Zia for everyone. Lightweight & built to scale.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- lightweight visitor counter using CountAPI – fresh key and fallback to 1 -->
+    <script>
+        (function() {
+            const counterElement = document.getElementById('visitorCount');
+            // Unique key for Muhammad Zia's hub – guarantees a fresh start
+            const API_URL = 'https://api.countapi.xyz/hit/muhammadzia-solutions-hub-2025/visitors';
+
+            fetch(API_URL)
+                .then(response => response.json())
+                .then(data => {
+                    if (data && data.value) {
+                        counterElement.textContent = data.value.toLocaleString();
+                    } else {
+                        counterElement.textContent = '1';   // fallback (should never happen)
+                    }
+                })
+                .catch(() => {
+                    // If the API is unreachable, we show 1 (first visitor assumption)
+                    counterElement.textContent = '1';
+                });
+        })();
+    </script>
+
+    <!-- subtle smooth scroll for anchor links (optional, enhances UX) -->
+    <script>
+        document.querySelectorAll('.footer-links a[href^="#"], .nav-links a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === "#") return;
+                const target = document.querySelector(href);
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
